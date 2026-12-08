@@ -69,6 +69,9 @@ Gomez-Escribano, J. P., Dorai-Raj, S., Baker, D., Lacey, E., Wilkinson, B. and B
 DOI: https://doi.org/10.1099/mgen.0.001704
 
 ## Patch Notes
+- v1.0.3
+    - Improved error catching for input files
+    - Now replaces underscores in filenames with spaces and uses the file basename in figures
 - v1.0.2
     - Now writes values for barcharts to corresponding .csv files
 - v1.0.1
