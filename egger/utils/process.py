@@ -7,6 +7,7 @@ from typing import Dict, List, Tuple
 from Bio import SeqIO
 
 from egger.utils import io
+from egger.utils.errors import BadHeaderError, MissingAnnotationsError
 
 def get_categorys(proteins: List[Dict]):
     '''
@@ -33,13 +34,17 @@ def process_headers(lines: List[str]) -> Tuple[str, List[str]]:
             annotation_data: data lines from the annotation file with headers and metadata removed
     '''
     annotation_data = []
+    header = None
     for line in lines:
         if line[0][0] == '#':
             if line[0][1] != '#':
                 header = line #make sure this is '#query' or error
         else:
             annotation_data.append(line)
-    assert header,annotation_data #add error catching
+    if header is None:
+        raise BadHeaderError("One or more of your input files is missing a header.")
+    if not annotation_data:
+        raise MissingAnnotationsError("One or more of your input files is missing annotations.")
     return (header, annotation_data)
 
 def convert_annotations_to_dictionary(annotations: Tuple[str, List[str]]) -> List[Dict[str, str]]:
