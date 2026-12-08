@@ -119,7 +119,7 @@ def rank(proteomes: List[Dict], categories: List, filename: str, analysis_type: 
         returns:
             None
     '''
-    labels = [splitext(basename(proteome['name']))[0] for proteome in proteomes]
+    labels = [splitext(basename(proteome['name']))[0].replace("_", " ") for proteome in proteomes]
     #labels = [label[:10] for label in labels]
     counters = [proteome['category_counts'] for proteome in proteomes]
     counters = get_uniform_counters(counters) #none equal counters will screw up ranking

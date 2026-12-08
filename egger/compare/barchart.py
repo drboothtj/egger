@@ -4,6 +4,7 @@ plot bar charts for egger
         !!!
 '''
 import csv
+import os
 from typing import List, Dict
 from collections import Counter
 
@@ -67,6 +68,7 @@ def draw_barchart(labels: List, counters: List[Counter], categories: List, filen
     index = np.arange(len(categories))
     # Plot each counter
     for i in range(n_counters):
+        labels = [os.path.splitext(l)[0].replace('_', ' ') for l in labels]
         ax.bar(index + i * bar_width, data[i], bar_width, label=labels[i]) #color=colors[i]
     # Add labels and titles
     ax.set_xlabel('COG Category')
